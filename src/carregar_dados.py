@@ -37,7 +37,7 @@ def recriar_tabelas(engine):
 def carregar_tabela(engine, tabela, arquivo):
     """Carrega o CSV na tabela raw_* correspondente"""
     df = pd.read_csv(ARQUIVOS_PATH / arquivo, sep=",", dtype=str)
-    df.to_sql(tabela, engine, schema="raw" if_exists="append", index=False,
+    df.to_sql(tabela, engine, schema="raw", if_exists="append", index=False,
               method="multi", chunksize=1000)
     return len(df)
 
