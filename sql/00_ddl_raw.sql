@@ -1,10 +1,10 @@
-DROP TABLE IF EXISTS raw.RAW_CUSTOMERS CASCADE;
-DROP TABLE IF EXISTS raw.RAW_ORDER_ITEMS CASCADE;
-DROP TABLE IF EXISTS raw.RAW_ORDER_PAYMENTS CASCADE;
-DROP TABLE IF EXISTS raw.RAW_ORDERS CASCADE;
-DROP TABLE IF EXISTS raw.RAW_SELLERS CASCADE;
+DROP TABLE IF EXISTS raw.raw_customers CASCADE;
+DROP TABLE IF EXISTS raw.raw_order_items CASCADE;
+DROP TABLE IF EXISTS raw.raw_order_payments CASCADE;
+DROP TABLE IF EXISTS raw.raw_orders CASCADE;
+DROP TABLE IF EXISTS raw.raw_sellers CASCADE;
 
-CREATE TABLE raw.RAW_CUSTOMERS (
+CREATE TABLE raw.raw_customers (
 	customer_id TEXT,
 	customer_unique_id TEXT,
 	customer_zip_code_prefix TEXT,
@@ -12,7 +12,7 @@ CREATE TABLE raw.RAW_CUSTOMERS (
 	customer_state TEXT
 );
 
-CREATE TABLE raw.RAW_ORDER_ITEMS (
+CREATE TABLE raw.raw_order_items (
 	order_id TEXT,
 	order_item_id TEXT,
 	product_id TEXT,
@@ -22,7 +22,7 @@ CREATE TABLE raw.RAW_ORDER_ITEMS (
 	freight_value TEXT
 );
 
-CREATE TABLE raw.RAW_ORDER_PAYMENTS (
+CREATE TABLE raw.raw_order_payments (
 	order_id TEXT,
 	payment_sequential TEXT,
 	payment_type TEXT,
@@ -30,7 +30,7 @@ CREATE TABLE raw.RAW_ORDER_PAYMENTS (
 	payment_value TEXT
 );
 
-CREATE TABLE raw.RAW_ORDERS (
+CREATE TABLE raw.raw_orders (
 	order_id TEXT,
 	customer_id TEXT,
 	order_status TEXT,
@@ -41,7 +41,7 @@ CREATE TABLE raw.RAW_ORDERS (
 	order_estimated_delivery_date TEXT
 );
 
-CREATE TABLE raw.RAW_SELLERS (
+CREATE TABLE raw.raw_sellers (
 	seller_id TEXT,
 	seller_zip_code_prefix TEXT,
 	seller_city TEXT,
