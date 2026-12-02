@@ -2,5 +2,13 @@ pandas
 numpy
 scikit-posthocs
 scipy
+
 matplotlib
+seaborn
+
 psycopg2-binary
+
+statsmodels.api
+statsmodels.formula.api
+
+sqlalchemy
