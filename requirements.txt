@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-posthocs
+scipy
+matplotlib
+psycopg2-binary
