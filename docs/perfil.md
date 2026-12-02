@@ -150,6 +150,18 @@ Data estimada: nenhum nulo.
 - 6 canceled com data de entrega ao cliente.
 - 166 pedidos com envio antes da compra e 23 com entrega antes do envio.
 
+## Etapa 2: perfil estatístico (notebook e conclusões)
+
+### Fechamento
+
+1. **Valor do pedido:** distribuição muito assimétrica. Pedido típico = mediana de R$ 105,28 (IQR de R$ 61,99 a R$ 176,71); a média de R$ 160,22 é puxada pela cauda. Os 7,9% de pedidos acima de R$ 348,79 somam 34% do valor: são compras legítimas e ficam na base.
+2. **Forma de pagamento:** o valor difere entre formas, mas o efeito é desprezível (ε² = 0,009). Cartão tem o pedido típico mais caro (R$ 109,50), associado ao parcelamento.
+3. **Região:** efeito pequeno (ε² = 0,013). Norte e Nordeste têm os pedidos mais caros (medianas de R$ 142,49 e R$ 130,00); hipótese: frete.
+4. **Forma x região:** associação muito fraca (V de Cramér = 0,026). O boleto pesa um pouco mais no Sul (23,4%) e menos no Nordeste (18,2%).
+5. **Correlações:** parcelas x valor moderada (ρ = 0,46); tempo de aprovação x valor desprezível. A demora é explicada pela forma de pagamento, não pelo valor.
+
+**Lição para o projeto:** com 97 mil pedidos, quase tudo dá p < 0,001. Quem diz se uma diferença importa é o tamanho do efeito (ε², V de Cramér, r).
+
 ## Limites para o README
 
 - **Taxa de aprovação:** mede confirmação de pagamento do pedido, não autorização (ver bloco 7).
