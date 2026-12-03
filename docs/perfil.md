@@ -162,6 +162,15 @@ Data estimada: nenhum nulo.
 
 **Lição para o projeto:** com 97 mil pedidos, quase tudo dá p < 0,001. Quem diz se uma diferença importa é o tamanho do efeito (ε², V de Cramér, r).
 
+## Etapa 3: Aplicação na staging
+
+As decisões deste documento estão aplicadas no `sql/03_staging.sql`, que cria o schema `stg` com 7 tabelas tipadas, no grão da origem: `uf_regiao`, `pedidos`, `clientes`, `itens_pedido`, `pagamentos`, `pagamentos_pedido` e `vendedores`. A staging é feita com tabelas (`CREATE TABLE ... AS SELECT`, seguido de `ANALYZE`), e não com views, para que as etapas seguintes leiam colunas já tipadas e com estatísticas. As chaves primárias funcionam como conferência: a carga falha se houver duplicata. Daqui em diante, nada lê a camada raw.
+
+- **Período e filtros:** `stg.pedidos` tem os 99.092 pedidos de 01/2017 a 08/2018; pagamentos e itens são filtrados pelos mesmos pedidos. Clientes, vendedores e `uf_regiao` ficam completos.
+- **Nomes de colunas:** seguem uma convenção de prefixos: `id_` (identificador), `dt_` (data), `vl_` (valor), `qt_` (quantidade), `nr_` (número ou duração), `fl_` (flag), `ds_` (descrição), `sg_` (sigla) e `st_` (status).
+- **Durações:** em dias, com 4 casas decimais, calculadas a partir dos timestamps. A exceção é `nr_dias_previsto_entrega` (entrega ao cliente − data prevista), em dias inteiros, porque a data prevista não tem hora.
+- **Flags de datas** (`fl_aprovacao_registrada_depois`, `fl_etapa_inconsistente`, `fl_entregue_com_atraso`): `FALSE` significa "não marcado", e não "conferido e OK". Quando uma das datas da comparação é nula, a flag também vale `FALSE`.
+
 ## Limites para o README
 
 - **Taxa de aprovação:** mede confirmação de pagamento do pedido, não autorização (ver bloco 7).

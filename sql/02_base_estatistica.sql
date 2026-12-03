@@ -5,6 +5,8 @@
 --   forma principal = forma de maior valor no pedido; parcela 0 vira 1.
 -- ==========================================================
 
+-- Código feito antes do Staging
+/*
 WITH por_forma AS (
     -- uma linha por pedido e forma: todos os vouchers do pedido somados
     SELECT
@@ -59,3 +61,25 @@ WHERE o.order_purchase_timestamp::timestamp >= '2017-01-01'
   AND o.order_purchase_timestamp::timestamp <  '2018-09-01'
   AND o.order_status NOT IN ('canceled', 'unavailable')
   AND pp.forma_principal <> 'not_defined';
+*/
+
+-- Nova versão com o Staging
+SELECT
+    p.id_pedido AS order_id,
+    p.st_pedido AS order_status,
+    p.dt_pedido AS data_compra,
+    pp.vl_pagamento_total::float8 AS valor_pago,
+    pp.ds_tipo_pagamento_principal AS forma_principal,
+    pp.qt_parcelas AS parcelas,
+    c.sg_uf_cliente AS uf,
+    c.ds_regiao_cliente AS regiao,
+    (EXTRACT(EPOCH FROM (p.dt_aprovacao -
+                        p.dt_pedido)) / 3600.0)::float8
+                            AS horas_aprovacao
+FROM stg.pedidos AS p
+JOIN stg.pagamentos_pedido AS pp 
+    ON pp.id_pedido = p.id_pedido
+LEFT JOIN stg.clientes AS c  
+    ON c.id_cliente = p.id_cliente
+WHERE p.ds_grupo_pedido <> 'cancelado/indisponível'
+	AND pp.ds_tipo_pagamento_principal <> 'not_defined';
