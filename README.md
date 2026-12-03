@@ -1,4 +1,3 @@
-@ -0,0 +1,100 @@
 # Dashboard de Operações de Payments
 
 > **Projeto em construção.** Este README é provisório e descreve o que já está pronto (etapas 0 a 3). A versão final, em português e inglês, sai com a publicação do dashboard, prevista para março de 2027.
